@@ -468,11 +468,24 @@
 			}
 			id: "619989D41E8ED77D"
 			optional: true
-			rewards: [{
-				id: "018A3371D47FEAB0"
-				item: "artifacts:digging_claws"
-				type: "item"
-			}]
+			rewards: [
+				{
+					id: "018A3371D47FEAB0"
+					item: "artifacts:digging_claws"
+					type: "item"
+				}
+				{
+					id: "31C09548DA2E96D3"
+					item: {
+						Count: 1
+						id: "inventorypets:pet_torch"
+						tag: {
+							Damage: 0
+						}
+					}
+					type: "item"
+				}
+			]
 			subtitle: "No one will slime you out with this"
 			tasks: [
 				{

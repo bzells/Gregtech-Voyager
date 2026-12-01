@@ -247,7 +247,8 @@
 				{
 					count: 8L
 					id: "3C07DF7C9A89E4A8"
-					item: { Count: 8, id: "minecraft:bee_nest" }
+					item: "minecraft:bee_nest"
+					match_nbt: false
 					type: "item"
 				}
 				{

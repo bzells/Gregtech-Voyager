@@ -12,11 +12,14 @@ GTCEuStartupEvents.materialModification((_event) => {
     GTMaterials.get("calorite_carbide").setFormula("Rc4C2")
     GTMaterials.get("industrial_perfected_electrum").setFormula("(*Au**Ag*)5(C2Rc4)")
     GTMaterials.get("sulfuria").setFormula("*S*")
+    GTMaterials.get("enchanted_gold").setFormula("✧Au✧")
 
-    // TagPrefix.gem["setIgnored(com.gregtechceu.gtceu.api.data.chemical.material.Material,java.util.function.Supplier[])"](GTMaterialRegistry.getMaterial('source'), () => Item.getItem('ars_nouveau:source_gem'))
-    // TagPrefix.block["setIgnored(com.gregtechceu.gtceu.api.data.chemical.material.Material,java.util.function.Supplier[])"](GTMaterialRegistry.getMaterial('source'), () => Item.getItem('ars_nouveau:source_gem_block'))
+    // TagPrefix.gem["setIgnored(com.gregtechceu.gtceu.api.data.chemical.material.Material,java.util.function.Supplier[])"](GTMaterialRegistry.getMaterial('source'), () => Item.getItem('ars_nouveau:source_gem').asItem())
+    // TagPrefix.block["setIgnored(com.gregtechceu.gtceu.api.data.chemical.material.Material,java.util.function.Supplier[])"](GTMaterialRegistry.getMaterial('source'), () => Item.getItem('ars_nouveau:source_gem_block').asItem())
     // TagPrefix.block.modifyMaterialAmount(GTMaterialRegistry.getMaterial('source'),4)
 
+    // TagPrefix.gem.setIgnored(GTMaterialRegistry.getMaterial('source'), Item.getItem('ars_nouveau:source_gem').asItem())
+    // TagPrefix.block.setIgnored(GTMaterialRegistry.getMaterial("source"), Item.getItem('ars_nouveau:source_gem_block').asItem())
     // TagPrefix.block["setIgnored(com.gregtechceu.gtceu.api.data.chemical.material.Material,java.util.function.Supplier[])"](GTMaterialRegistry.getMaterial('dragonsteel_fire'), () => Item.getItem("iceandfire:dragonsteel_fire_block"))
     // TagPrefix.ingot["setIgnored(com.gregtechceu.gtceu.api.data.chemical.material.Material,java.util.function.Supplier[])"](GTMaterialRegistry.getMaterial('dragonsteel_fire'), () => Item.getItem('iceandfire:dragonsteel_fire_ingot'))
 

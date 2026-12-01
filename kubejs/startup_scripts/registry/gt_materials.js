@@ -432,17 +432,17 @@ register_dust("fluxed_titanium_electrum_compound", [], "0x2c2e16", no_decomp)
 register_nosmelt_elem_metal("titanite", [], true, "0x75008c", [5400, "mid", voltTier("iv"), 20 * 64], [350, 250, 1, 1000000], voltTier("luv"))
 // register_nosmelt_elem_metal('ostrum', [], true, '0xc785a2', [5400, 'mid', voltTier('iv'), 20*64], false, voltTier('luv'))
 
-register_superconductor("tin_silver_alloy", ["3x silver ", "4x tin"], false, "0xbfcdd6", 32, 1, [0, null, voltTier("lv"), 0])
-register_superconductor("fluxed_electrum", [], true, "0xfcad03", 128, 1, [0, null, voltTier("lv"), 0])
-register_superconductor("fluxed_cobalt_electrum", [], true, "0x006387", 512, 1, [0, null, voltTier("lv"), 0])
-register_superconductor("refined_fluxed_electrum", [], true, "0xdbff66", 2048, 4, [3600, "mid", voltTier("ev"), 20 * 64])
+register_superconductor("tin_silver_alloy", ["3x silver ", "4x tin"], false, "0xbfcdd6", 32, 2, [0, null, voltTier("lv"), 0])
+register_superconductor("fluxed_electrum", [], true, "0xfcad03", 128, 3, [0, null, voltTier("lv"), 0])
+register_superconductor("fluxed_cobalt_electrum", [], true, "0x006387", 512, 6, [0, null, voltTier("lv"), 0])
+register_superconductor("refined_fluxed_electrum", [], true, "0xdbff66", 2048, 8, [3600, "mid", voltTier("ev"), 20 * 64])
 register_superconductor("titanite_alloy", ["4x titanite", "2x tungsten", "3x lunarium", "2x graphene", "3x refined_fluxed_electrum", "2x fluorine", "electrotine"], true, "0xff1284", 8192, 8, [
     4500,
     "mid",
     voltTier("iv"),
     1
 ])
-register_superconductor_sec("perfected_electrum", [], true, "0xfffef7", "0xfcff69", 32768, 8, [7200, "high", voltTier("luv"), 1])
+register_superconductor_sec("perfected_electrum", [], true, "0xfffef7", "0xfcff69", 32768, 12, [7200, "high", voltTier("luv"), 1])
 // register_superconductor_sec('perfected_electrum', [], true, '0xfffef7', '0xfcff69', 32768, 8, [7200, 'high', voltTier('luv'), 1]);
 
 register_fluid("lunarium_growth_slurry", "0x1fff1a", ["3x lunarium", "4x chlorine", "2x fluorine", "1x carbon"], no_decomp)
@@ -620,6 +620,16 @@ GTCEuStartupEvents.registry("gtceu:material", (event) => {
         .color("0x5baff3") // "#5baff3"
         .flags(frame, foil, long_rod, plates, rod, ring, no_smelt, bolt_and_screw)
         .toolStats(ToolProperty.Builder.of(4, 16, 5000, 5).build())
+
+
+    event.create("enchanted_gold")
+        .ingot()
+        .ore()
+        .iconSet("metallic")
+        .color("0xffff00") // "#ffff00"
+        .secondaryColor("0xffa600") // "#ffa600"
+        .flags(frame, foil, long_rod, plates, rod, ring, no_smelt, bolt_and_screw, dense_plate)
+        .toolStats(ToolProperty.Builder.of(32, 64, 500, 5).build())
 })
 
 /*

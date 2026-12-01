@@ -1,3 +1,5 @@
+import { GridFSBucketWriteStream } from "mongodb"
+
 ItemEvents.tooltip((event) => {
     event.add("gtceu:large_helper_factory", "Has Perfect OC\nCan perform ALL helper assembler recipes\nCan only have one energy hatch")
 
@@ -75,6 +77,7 @@ ItemEvents.tooltip((event) => {
   const wh = "§r§f"
   const b = "§r§b"
   const cy = "§r§3"
+  const lp = "§r§d"
 
     /**
      *
@@ -260,9 +263,44 @@ event.add(`voyagercore:helper_factory`, [
     `All ${or}Precise robot arm boxes ${x}must be ${ye}at least the tier ${gre}of the recipe${x} for it to run`
 ])
 
+event.add('voyagercore:superheated_boiler', [
+    `${gr}Superheated ${ye}'Steam Fusion'${gr} Boiler`,
+    nl,
+    `${gre}Uses ${gr}Superheated Boiler ${gre}recipes`,
+    `${gre}Has ${ye}Non-Perfect Overclocks${x}`,
+    nl,
+    `${gre}Generates varying temperature steam depending on ${re}heat, ${x}and ${gre}voltage tier:`,
+    `${gre}Every recipe has a ${wh}temperature range${gre} that will ${gr}boost ${gre}the reactor`,
+    `${gre}This range is: ${wh}0.97r < x < 1.03r, ${gre}where ${wh}r${gre} is the ${wh}temperature minimum ${gre}required by the recipe, and ${wh}x ${gre}is the ${wh}temperature of the reactor.`,
+    `${gre}Keeping the reactor heat ${wh}within this range${gre} for ${ye}longer than 30 minutes${gre} will ${gr}2x ${wh}your steam production.`,
+    `${gre}The reactor ${wh}gains heat with heating fluid. ${gre}For any given heating fluid (Check JEI), the reactor will heat up according to the ${wh}fluids temperature, every second:`,
+    `t1 = t0 + 0.25e^(-t0/r), ${gre}where t is temperature, and r is fluid temperature`,
+    `${gre}The reactor ${wh}loses 1 heat ${gre}every second.`,
+    nl,
+    `${b}'''`,
+    `${b}§oThe people have been given what they want. "Steam Fusion." As a show of "gratitude", I will grant no redstone control/hatch for heat detection.`,
+    `${b}§oThis multiblock was brought to you by the "bright" minds behind "Steam Fusion," "ULV Fusion," and "Fusion Fusion." and Riibit. I hope you like math, and fluid regulators :) No redstone for you.`,
+    `${b}'''`,
+    ``,
+    `${gre}Structure design by: ${cy}Riibit`
+    
+
+])
+
+event.add(`voyagercore:supercritical_steam_turbine`,[
+    `${gr}Supercritical ${ye}Steam Turbine${gr}`,
+    nl,
+    `${gre}Uses ${gr}Supercritical Steam Turbine ${gre}recipes`,
+    nl,
+    `${gre}Generates EU based on steam used. Every recipe will result in a ${wh}lower temperature of steam${gre} based on the ${wh}input.`,
+    `${gre}The turbine ${gr}benefits from ${ye}rotor stats, ${gre}and ${wh}EU/t ${gre}will be ${gr}multiplied by 4 ${gre}for ${wh}every tier of rotor holder above §9IV`,
+    `${gre}Providing ${gr}300mb/s ${gre}of ${ye}lubricant ${gre}will grant a ${gr}10% EU/t increase${gre}, providing ${gr}100mb/s ${gre}of ${lp}high stress lubricant ${gre}will grant a ${gr}30% EU/t increase`
+]
+)
+
     /**
      *
-     * @param {*} tierNum
+     * @param {*} tierNum               
      * @param {*} tierVol
      * @param {*} acceptedHatches
      */
