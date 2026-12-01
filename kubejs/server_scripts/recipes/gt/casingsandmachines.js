@@ -25,6 +25,28 @@ ServerEvents.recipes((event) => {
         }
     }
 
+    function casing_recipe_core_noframe(mat, mat2, output, additionalInputs) {
+        if (additionalInputs) {
+            event.recipes.gtceu
+                .assembler("voyagercore:" + output + "_casing")
+                .itemInputs("6x gtceu:" + mat + "_plate", "1x gtceu:" + mat2 + "_frame")
+                .itemInputs(additionalInputs)
+                .circuit(6)
+                .itemOutputs("2x voyagercore:" + output + "_casing")
+                .duration(30)
+                .EUt(16)
+        } else {
+            event.recipes.gtceu
+                .assembler("voyagercore:" + output + "_casing")
+                .itemInputs("6x gtceu:" + mat + "_plate", "1x gtceu:" + mat2 + "_frame")
+                .circuit(6)
+                .itemOutputs("2x voyagercore:" + output + "_casing")
+                .duration(30)
+                .EUt(16)
+        }
+    }
+    
+
     casing_recipe("desh", "durable_desh")
     casing_recipe("ultimet", "firm_ultimet")
     // casing_recipe("ostrum", "ostrum")
@@ -480,7 +502,70 @@ ServerEvents.recipes((event) => {
                 H: "#minecraft:flowers"
             }
         )
+
+    event.shaped(
+            Item.of(`voyagercore:superheated_boiler`, 1), // arg 1: output
+            [
+                "FEF",
+                "GBG", // arg 2: the shape (array of strings)
+                "HEH"
+            ],
+            {
+                B: `gtceu:tungstensteel_large_boiler`, //arg 3: the mapping object
+                G: `gtceu:yttrium_barium_cuprate_spring`,
+                E: "kubejs:heat_accelerator",
+                F: "#gtceu:circuits/zpm",
+                H: "gtceu:iv_fluid_regulator"
+            }
+        )
+
+    event.shaped(
+            Item.of(`voyagercore:supercritical_steam_turbine`, 1), // arg 1: output
+            [
+                "FGF",
+                "GBG", // arg 2: the shape (array of strings)
+                "HGH"
+            ],
+            {
+                B: `gtceu:steam_large_turbine`, //arg 3: the mapping object
+                G: `gtceu:hsse_gear`,
+                F: "#gtceu:circuits/iv",
+                H: "gtceu:iv_fluid_regulator"
+            }
+        )
+
+    
+
+    casing_recipe_core_noframe("yttrium_barium_cuprate", "hsla_steel", "super_fluid_heating",
+        ["kubejs:heat_accelerator", "2x gtceu:long_titanite_alloy_rod", "gtceu:tungsten_large_fluid_pipe"]
+    )
+
+    casing_recipe_core_noframe("titanex-594-hta", "titanex-594-hta", "high_pressure",
+        ["2x gtceu:long_tungsten_steel_rod", "gtceu:tungsten_steel_large_fluid_pipe"]
+    )
+
+    event.shaped(
+            Item.of(`voyagercore:titanite_pipe_casing`, 1), // arg 1: output
+            [
+                "FGF",
+                "GBG", // arg 2: the shape (array of strings)
+                "FGF"
+            ],
+            {
+                B: `gtceu:titanite_frame`, //arg 3: the mapping object
+                G: `gtceu:tungsten_large_fluid_pipe`,
+                F: "gtceu:titanite_plate",
+            }
+        )
+
+    event.recipes.gtceu.forming_press("chemical_resistant_glass")
+    .itemInputs("2x gtceu:laminated_glass", "2x gtceu:iridium_plate", "gtceu:polybenzimidazole_plate")
+    .itemOutputs("voyagercore:chemical_resistant_glass")
+    .EUt(1920)
+    .duration(200)
+        
         
 })
 
 
+ 

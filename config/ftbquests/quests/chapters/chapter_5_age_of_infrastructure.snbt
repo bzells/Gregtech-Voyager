@@ -1441,6 +1441,22 @@
 			x: 7.0d
 			y: 1.5d
 		}
+		{
+			dependencies: ["48A67162760139FC"]
+			description: ["Now that you are in &9IV&r, the &6Superheated Boiler (Steam Fusion)&r is a &ephenomenal&r option for power. It is a bit of a rabbit hole, but it will be worth it."]
+			hide_dependency_lines: true
+			id: "66E47F329E8C5121"
+			shape: "gear"
+			size: 1.5d
+			tasks: [{
+				id: "222A6997B5004A7A"
+				item: "voyagercore:superheated_boiler"
+				type: "item"
+			}]
+			title: "Hyper Helper Calorie Converter"
+			x: 1.5d
+			y: 15.0d
+		}
 	]
 	title: "Chapter 5: Age of Infrastructure (IV)"
 }

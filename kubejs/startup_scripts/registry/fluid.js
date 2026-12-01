@@ -45,6 +45,11 @@ StartupEvents.registry("fluid", (event) => {
     event.create("cacao_milk").thinTexture(0xffead4).bucketColor(0xffead4).displayName("Cacao Milk").noBlock()
     event.create("tempered_cacao").thickTexture(0x3b2106).bucketColor(0x3b2106).displayName("Tempered Cacao").noBlock()
 
+    event.create("elixir").thinTexture(0xDE7CFF).displayName("Elixir").noBlock()
+    event.create("enriched_elixir").thinTexture(0xFF7CBE).displayName("Enriched Elixir").noBlock()
+    event.create("dark_elixir").thinTexture(0x5A4663).displayName("Dark Elixir").noBlock()
+    event.create("golden_elixir").thinTexture(0xFFD58C).displayName("Golden Elixir").noBlock()
+
     //   // Fluid with custom textures
     //   event.create('strawberry_cream')
     //     .displayName('Strawberry Cream')

@@ -12,6 +12,7 @@ GTCEuStartupEvents.materialModification((_event) => {
     GTMaterials.get("calorite_carbide").setFormula("Rc4C2")
     GTMaterials.get("industrial_perfected_electrum").setFormula("(*Au**Ag*)5(C2Rc4)")
     GTMaterials.get("sulfuria").setFormula("*S*")
+    GTMaterials.get("enchanted_gold").setFormula("✧Au✧")
 
     function set(material, item, flags){
         flags.forEach(flag => {

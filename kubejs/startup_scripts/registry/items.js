@@ -407,6 +407,33 @@ StartupEvents.registry("item", (event) => {
 
     event.create("dormant_solar_crystal").texture("kubejs:item/dormant_solar_crystal").displayName("Dormant Solar Crystal")
     event.create("activated_solar_crystal").texture("kubejs:item/activated_solar_crystal").displayName("Activated Solar Crystal")
+
+    // golems
+    event.create("small_cavern_shard").texture("kubejs:item/small_cavern_shard").displayName("Small Cavern Shard")
+
+    event.create("petro_jelly").texture("kubejs:item/petro_jelly").displayName("Petro Jelly")
+    event.create("dark_petro_jelly").texture("kubejs:item/dark_petro_jelly").displayName("Dark Petro Jelly")
+    event.create("gasoline_jelly").texture("kubejs:item/gasoline_jelly").displayName("Gasoline Jelly")
+    event.create("lubricant_jelly").texture("kubejs:item/lubricant_jelly").displayName("Lubricant Jelly")
+    event.create("methane_jelly").texture("kubejs:item/methane_jelly").displayName("Methane Jelly")
+
+    event.create("enchanted_gold_shard").texture("kubejs:item/enchanted_gold_shard").displayName("Enchanted Gold Shard")
+    event.create("steinbecks_pearl")
+    event.create("perpetually_wet_concrete")
+
+    const ore_jelly_colors = [
+        "white", "purple", "green", "black", "red", "orange", "blue", "brown", "pink"
+    ]
+
+    ore_jelly_colors.forEach(
+        color =>
+        {
+            event.create(
+                `${color}_ore_jelly`
+            )
+        } 
+    )
+    
     
 
 })

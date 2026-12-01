@@ -623,25 +623,6 @@
 					type: "item"
 				}
 				{
-					id: "43FDFEC103BA323F"
-					item: {
-						Count: 1
-						id: "gtceu:wrought_iron_screwdriver"
-						tag: {
-							Damage: 0
-							DisallowContainerItem: 0b
-							GT.Behaviours: { }
-							GT.Tool: {
-								DefaultEnchantments: [ ]
-								Enchantability: 5
-								MaxDamage: 383
-							}
-							HideFlags: 2
-						}
-					}
-					type: "item"
-				}
-				{
 					id: "686CE0F27D68C27A"
 					item: {
 						Count: 1
@@ -668,13 +649,11 @@
 					id: "73F49424FDCF9D57"
 					item: {
 						Count: 1
-						id: "gtceu:wrought_iron_saw"
+						id: "gtceu:wrought_iron_screwdriver"
 						tag: {
 							Damage: 0
 							DisallowContainerItem: 0b
-							GT.Behaviours: {
-								HarvestIce: 1b
-							}
+							GT.Behaviours: { }
 							GT.Tool: {
 								DefaultEnchantments: [ ]
 								Enchantability: 5
