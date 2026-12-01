@@ -28,8 +28,8 @@ ServerEvents.recipes((event) => {
     // c_postbox_good("martian_shipment_t1", "martian_contract", "64x gtceu:lunarium_ingot", 60 * 10, 13000)
     // c_postbox_good("martian_shipment_t1", "martian_contract", "64x gtceu:lunarium_ingot", 60 * 10, 13000, "embassy")
 
-    // c_postbox_bad("martian_shipment_t1", "martian_contract", "64x gtceu:desh_ingot", 60 * 10, 13000)
-    // c_postbox_bad("martian_shipment_t1", "martian_contract", "64x gtceu:desh_ingot", 60 * 10, 13000, "embassy")
+    // c_postbox_bad("martian_shipment_t1", "martian_contract", "64x #forge:ingots/desh", 60 * 10, 13000)
+    // c_postbox_bad("martian_shipment_t1", "martian_contract", "64x #forge:ingots/desh", 60 * 10, 13000, "embassy")
 
     event.recipes.gtceu.assembler("kubejs:radio")
         .itemInputs('2x gtceu:double_ostrum_plate', '4x gtceu:lunarium_ring', '4x gtceu:uranium_triplatinum_single_wire', '2x gtceu:qbit_cpu_chip', '2x #gtceu:circuits/iv', '1x gtceu:iv_emitter', '1x gtceu:iv_sensor')
@@ -75,7 +75,14 @@ ServerEvents.recipes((event) => {
     )
     global.recipe_radiation_chamber(event, "excited_sulfur", "2x gtceu:inert_sulfur_dust", "uranium", 1, "2x gtceu:excited_sulfur_dust", "gtceu:radon 2000", 7860, 48)
 
-    global.recipe_lcr(event, "carb_tetrach", "gtceu:carbon_dust", "gtceu:chlorine 4000", [], "gtceu:carbon_tetrachloride 1000", 20, 480)
+    event.recipes.gtceu
+        .large_chemical_reactor("kubejs:lcr_carb_tetrach")
+        .itemInputs("gtceu:carbon_dust")
+        .inputFluids("gtceu:chlorine 4000")
+        .outputFluids("gtceu:carbon_tetrachloride 1000")
+        .duration(20 * 20)
+        .EUt(480)
+        .circuit(1)
 
     global.recipe_lcr(event, "sulfuria_sol", ["2x gtceu:excited_sulfur_dust", "gtceu:copper_dust"], "gtceu:carbon_tetrachloride 1000", [], "gtceu:sulfuria_solution 1000", 30, 1920)
 
