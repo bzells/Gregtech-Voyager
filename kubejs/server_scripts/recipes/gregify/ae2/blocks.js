@@ -211,12 +211,16 @@ ServerEvents.recipes((event) => {
 
     // @ts-ignore
     event.remove({output: "ae2:terminal"})
-    event.shaped(Item.of("ae2:terminal", 1), ["ABA", "CDC", " E "], {
+    event.shaped(Item.of("ae2:terminal", 1), 
+       ["ABA", 
+        "CFC", 
+        "DED"], {
         A: "ae2:quartz_glass",
         B: "ae2:logic_processor",
         C: "gtceu:aluminium_plate",
         D: "ae2:calculation_processor",
-        E: "ae2:fluix_glass_cable"
+        E: "ae2:fluix_glass_cable",
+        F: "gtceu:screen"
     })
 
     // @ts-ignore

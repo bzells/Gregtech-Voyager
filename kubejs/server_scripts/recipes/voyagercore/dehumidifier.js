@@ -5,7 +5,7 @@ ServerEvents.recipes((event) => {
     event.recipes.gtceu.large_dehumidifier("kjs:dehumidifier_water")
         .circuit(1)
         .outputFluids("minecraft:water 8000")
-        .duration(20)
+        .duration(1)
         .EUt(28)
 
 

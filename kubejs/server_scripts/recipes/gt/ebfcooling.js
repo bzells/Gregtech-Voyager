@@ -248,6 +248,7 @@ ServerEvents.recipes((event) => {
     ebf_recipe("industrial_perfected_electrum", 150 * 20, 7860 * 4, 7200, "gtceu:rocket_fuel", "iv", true)
 
     ebf_recipe_ingot("platinum", 40 * 20, 280, 1828, "gtceu:oxygen")
+    ebf_recipe_ingot("enchanted_gold", 75 * 20, 120, 2200, "gtceu:oxygen")
 
     ebf_recipe("naquadah_alloy", 20 * 60, 30720, 7800, "gtceu:argon", "iv", false)
 })

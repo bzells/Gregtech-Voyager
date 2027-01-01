@@ -9,7 +9,7 @@ ServerEvents.recipes((event) => {
                 gateway: "gateways:basic/blaze"
             }
         }, // output
-        4000, // source cost
+        1000, // source cost
         true // keep nbt of reagent, think like a smithing recipe
     )
 

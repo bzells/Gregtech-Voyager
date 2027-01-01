@@ -20,6 +20,7 @@ GTCEuStartupEvents.registry("gtceu:recipe_type", (event) => {
 
 
 
+
     event
         .create("helper_software_installation_unit")
         .category("multiblock")
@@ -612,4 +613,9 @@ GTCEuStartupEvents.registry("gtceu:machine", (event) => {
                 .build()
         )
         .workableCasingModel("voyagercore:block/casing/radiation_proof_lead_casing", "kubejs:block/multiblock/radiation_chamber")
+
+
+
+
+
 })

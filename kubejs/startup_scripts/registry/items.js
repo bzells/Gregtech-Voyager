@@ -420,6 +420,8 @@ StartupEvents.registry("item", (event) => {
     event.create("enchanted_gold_shard").texture("kubejs:item/enchanted_gold_shard").displayName("Enchanted Gold Shard")
     event.create("steinbecks_pearl")
     event.create("perpetually_wet_concrete")
+    event.create("voidling_heart")
+    event.create("hellish_heart")
 
     const ore_jelly_colors = [
         "white", "purple", "green", "black", "red", "orange", "blue", "brown", "pink"
