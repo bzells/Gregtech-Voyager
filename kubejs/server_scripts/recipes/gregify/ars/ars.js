@@ -20,6 +20,8 @@ ServerEvents.recipes((event) => {
     event.remove({ output: "ars_nouveau:sorcerer_leggings" })
     event.remove({ output: "ars_nouveau:sorcerer_boots" }) // tdl upgrades
 
+    event.remove({ output: "ars_nouveau:source_gem" })
+
     event.remove({ id: "ars_nouveau:novice_spell_book" }) // tdl upgrades
     event.remove({ id: "ars_nouveau:scribes_table" })
 
@@ -33,12 +35,12 @@ ServerEvents.recipes((event) => {
         .outputFluids("kubejs:magebloom_oil 50")
         // .inputFluids("gtceu:glue 250")
         .duration(100)
-        .EUt(120)
+        .EUt(8)
 
     event.recipes.gtceu
         .extractor("kubejs:archwood_to_mana_residue")
         .itemInputs("1x #forge:logs/archwood")
-        .outputFluids("kubejs:mana_residue 10")
+        .outputFluids("kubejs:mana_residue 32")
         // .inputFluids("gtceu:glue 250")
         .duration(100)
         .EUt(120)
@@ -49,7 +51,7 @@ ServerEvents.recipes((event) => {
         .outputFluids("kubejs:mana_residue 2")
         // .inputFluids("gtceu:glue 250")
         .duration(40)
-        .EUt(120)
+        .EUt(30)
 
     event.recipes.gtceu
         .chemical_bath("kubejs:source_magebloom")
@@ -58,7 +60,7 @@ ServerEvents.recipes((event) => {
         .inputFluids("kubejs:magebloom_oil 100")
         .outputFluids("kubejs:mana_residue 20")
         .duration(200)
-        .EUt(120)
+        .EUt(30)
 
     event.recipes.gtceu
         .chemical_bath("kubejs:source_magebloom_amethyst")
@@ -67,28 +69,22 @@ ServerEvents.recipes((event) => {
         .inputFluids("kubejs:magebloom_oil 50")
         .outputFluids("kubejs:mana_residue 20")
         .duration(100)
-        .EUt(120)
+        .EUt(30)
 
     event.recipes.gtceu
         .chemical_bath("kubejs:magebloom_seed")
         .itemInputs("1x minecraft:wheat_seeds")
         .itemOutputs("ars_nouveau:magebloom_crop")
         .inputFluids("kubejs:mana_residue 500")
-        .duration(2400)
+        .duration(20)
         .EUt(120)
 
-    event.recipes.gtceu.chemical_bath("kubejs:sourcestone").itemInputs("1x minecraft:stone").itemOutputs("1x ars_nouveau:sourcestone").inputFluids("kubejs:mana_residue 20").duration(20).EUt(120)
+    event.recipes.gtceu.chemical_bath("kubejs:sourcestone").itemInputs("1x minecraft:stone").itemOutputs("1x ars_nouveau:sourcestone").inputFluids("kubejs:mana_residue 20").duration(20).EUt(8)
 
     event.recipes.ars_nouveau.imbuement(
         "gtceu:lazurite_gem", // input item
         "#forge:gems/source", // output
         500, // source cost
-        []
-    )
-    event.recipes.ars_nouveau.imbuement(
-        "minecraft:amethyst_shard", // input item
-        "#forge:gems/source", // output
-        250, // source cost
         []
     )
 
@@ -99,13 +95,29 @@ ServerEvents.recipes((event) => {
         []
     )
 
-    event.recipes.gtceu
-        .assembler("kubejs:imbuement_chamber_assembler")
-        .itemInputs("4x gtceu:rose_gold_rod", "4x gtceu:rose_gold_screw", "1x gtceu:source_lens", "4x ars_nouveau:archwood_planks")
-        // .notConsumable('kubejs:lv_technician_helper')
-        .itemOutputs("1x ars_nouveau:imbuement_chamber")
-        .duration(200)
-        .EUt(496)
+    // event.recipes.gtceu
+    //     .assembler("kubejs:imbuement_chamber_assembler")
+    //     .itemInputs("4x gtceu:rose_gold_rod", "4x gtceu:rose_gold_screw", "1x gtceu:source_lens", "4x ars_nouveau:archwood_planks")
+    //     // .notConsumable('kubejs:lv_technician_helper')
+    //     .itemOutputs("1x ars_nouveau:imbuement_chamber")
+    //     .duration(200)
+    //     .EUt(30)
+
+    event.shaped(
+        Item.of("ars_nouveau:imbuement_chamber", 1), // arg 1: output
+        [
+            "DCD",
+            "CEC", // arg 2: the shape (array of strings)
+            "ABA"
+        ],
+        {
+            A: "gtceu:stone_plate",
+            B: "minecraft:amethyst_shard", //arg 3: the mapping object
+            C: "gtceu:gold_plate",
+            D: "gtceu:gold_screw",
+            E: "minecraft:glass"
+        }
+    )
 
     event.recipes.gtceu
         .assembler("kubejs:source_jar")
@@ -113,7 +125,7 @@ ServerEvents.recipes((event) => {
         // .notConsumable('kubejs:lv_technician_helper')
         .itemOutputs("1x ars_nouveau:source_jar")
         .duration(100)
-        .EUt(120)
+        .EUt(8)
 
     event.recipes.gtceu
         .assembler("kubejs:arcane_pedestal")
@@ -121,11 +133,11 @@ ServerEvents.recipes((event) => {
         // .notConsumable('kubejs:lv_technician_helper')
         .itemOutputs("ars_nouveau:arcane_pedestal")
         .duration(100)
-        .EUt(120)
+        .EUt(8)
 
     event.recipes.gtceu
         .assembler("kubejs:arcane_core")
-        .itemInputs("4x gtceu:rose_gold_gear", "1x gtceu:source_lens", "16x ars_nouveau:sourcestone", "1x gtceu:source_steel_frame")
+        .itemInputs("4x gtceu:rose_gold_gear", "1x gtceu:source_lens", "16x ars_nouveau:sourcestone", "1x gtceu:stainless_steel_frame")
         // .notConsumable('kubejs:lv_technician_helper')
         .itemOutputs("ars_nouveau:arcane_core")
         .duration(2400)
@@ -137,15 +149,15 @@ ServerEvents.recipes((event) => {
         // .notConsumable('kubejs:lv_technician_helper')
         .itemOutputs("ars_nouveau:enchanting_apparatus")
         .duration(2400)
-        .EUt(120)
+        .EUt(30)
 
     event.recipes.gtceu
         .assembler("kubejs:scribe_table")
-        .itemInputs("2x gtceu:treated_wood_frame", "8x gtceu:stainless_steel_screw", "2x minecraft:ink_sac", "2x gtceu:source_steel_plate", "4x gtceu:long_stainless_steel_rod", "1x minecraft:feather")
+        .itemInputs("2x gtceu:treated_wood_frame", "8x gtceu:rose_gold_screw", "2x minecraft:ink_sac", "2x gtceu:source_steel_plate", "4x gtceu:long_steel_rod", "1x minecraft:feather")
         // .notConsumable('kubejs:lv_technician_helper')
         .itemOutputs("ars_nouveau:scribes_table")
         .duration(300)
-        .EUt(120)
+        .EUt(8)
 
     const armorparts = ['helmet', 'chestplate', 'leggings', 'boots']
 
@@ -383,7 +395,7 @@ ServerEvents.recipes((event) => {
     )
 
     event.recipes.ars_nouveau.enchanting_apparatus(
-        ["ars_nouveau:magebloom_fiber", "ars_nouveau:magebloom_fiber", "gtceu:source_lens", "gtceu:source_plate", "gtceu:rose_gold_rod", "gtceu:stainless_steel_bolt", "gtceu:stainless_steel_bolt"], // input items
+        ["ars_nouveau:magebloom_fiber", "ars_nouveau:magebloom_fiber", "gtceu:source_lens", "gtceu:source_plate", "gtceu:rose_gold_rod", "gtceu:steel_bolt", "gtceu:steel_bolt"], // input items
         "minecraft:book", // reagent
         "ars_nouveau:novice_spell_book", // output
         1000, // source cost

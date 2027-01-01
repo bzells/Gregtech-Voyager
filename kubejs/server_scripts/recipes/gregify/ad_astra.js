@@ -1,4 +1,9 @@
 ServerEvents.recipes((event) => {
+    
+    // I know this removes the cool building blocks, but there are SO many recipes to remove manually... so for now, there will be none. If you wish to contribute to adding some of the cool blocks from ad astra, feel free to make a PR!
+    event.remove({ mod: "ad_astra" })
+    
+    
     event.remove({ output: "ad_astra:tier_1_rocket" })
     event.custom({
         type: "ad_astra:nasa_workbench",

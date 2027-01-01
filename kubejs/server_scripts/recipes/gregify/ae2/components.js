@@ -240,6 +240,7 @@ event.recipes.gtceu
     )
 
 
+    event.remove({output: "ae2:blank_pattern"})
      event.recipes.gtceu
         .assembler('kubejs:pattern')  
         .itemInputs('3x ae2:quartz_glass', '16x gtceu:fine_energetic_alloy_wire', '1x #forge:plates/desh', '#gtceu:circuits/hv')

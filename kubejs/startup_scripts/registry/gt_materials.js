@@ -421,7 +421,7 @@ register_metal("metallic_mica", ["3x mica", "1x silver"], false, "0xaba376", [0,
 // register_nosmelt_elem_metal('desh', [], true, '0xd44e06', [3600, 'mid', voltTier('ev'), 20*64], [300, 150, 1, 100000], voltTier('iv'));
 
 
-register_metal("source_steel", [], false, "0xd745ff", [0, null, voltTier("lv"), 0])
+
 register_metal("shadow_steel", [], true, "0x10021f", [3600, "mid", voltTier("ev"), 1800])
 
 register_metal("perfected_electrum_base", [], false, "0x5f692a", [])
@@ -604,9 +604,22 @@ register_dust("dilithium", [], "0xffa6e9", no_decomp, "0xffcff3")
 // component polymer
 register_fluid("component_polymer", "0xc9bd9b", ["1x epoxy", "2x carbon", "1x borosilicate_glass"], no_decomp)
 
-// IaF Ingots/Materials
+// IaF Ingots/Materials + jzells got lazy and added more stuff here instead of fixing the materials file... lool :DD
+
+// register_metal("source_steel", [], false, "0xd745ff", [0, null, voltTier("lv"), 0])
 
 GTCEuStartupEvents.registry("gtceu:material", (event) => {
+
+    event.create("source_steel")
+        .ingot()
+        .langValue("Source Steel")
+        .iconSet("metallic")
+        .color("0xd745ff") // "#d745ff"
+        .flags(frame, foil, long_rod, plates, rod, ring, no_smelt, bolt_and_screw)
+        .toolStats(ToolProperty.Builder.of(10, 8, 2200, 3) // for whatever reason, when you do this in the tcon/custom_materials file method, it errors due to not having a blast property. Why does a tool need a blast property? No clue. Why does doing it on creation work? No clue.
+        
+        .build())
+    
     event.create("dragonsteel_fire")
         .ingot()
         .langValue("Fire Dragonsteel")
@@ -624,16 +637,7 @@ GTCEuStartupEvents.registry("gtceu:material", (event) => {
         .color("0x5baff3") // "#5baff3"
         .flags(frame, foil, long_rod, plates, rod, ring, no_smelt, bolt_and_screw)
         .toolStats(ToolProperty.Builder.of(4, 16, 5000, 5).build())
-
-
-    event.create("enchanted_gold")
-        .ingot()
-        .ore()
-        .iconSet("metallic")
-        .color("0xffff00") // "#ffff00"
-        .secondaryColor("0xffa600") // "#ffa600"
-        .flags(frame, foil, long_rod, plates, rod, ring, no_smelt, bolt_and_screw, dense_plate)
-        .toolStats(ToolProperty.Builder.of(32, 64, 500, 5).build())
+        
     event.create("dragonsteel_lightning")
         .ingot()
         .iconSet("metallic")

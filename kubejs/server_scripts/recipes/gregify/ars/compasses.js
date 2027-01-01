@@ -1,4 +1,5 @@
 ServerEvents.recipes((event) => {
+    event.remove({output: "explorerscompass:explorerscompass"})
     event.recipes.ars_nouveau.enchanting_apparatus(
         ["gtceu:source_lens", "#minecraft:saplings", "#minecraft:saplings", "#minecraft:saplings", "#minecraft:saplings", "gtceu:steel_screw", "gtceu:steel_screw"], // input items
         "minecraft:compass", // reagent

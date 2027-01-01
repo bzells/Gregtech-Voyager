@@ -422,4 +422,6 @@ event.add(`voyagercore:supercritical_steam_turbine`,[
     `${gre}Created by: ${cy}webal`
 ])
 
+    event.add(`gtceu:steam_blast_furnace`, `${re}Deprecated, set to be removed in 0.5.1`)
+
 })

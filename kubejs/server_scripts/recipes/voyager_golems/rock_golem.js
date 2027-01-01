@@ -141,17 +141,4 @@ function rocky_golem(golem_block, golem_level, time, outputs)
         ]
     );
 
-    event.shaped(
-        Item.of("voyager_golems:rocky_golem", 1), // arg 1: output
-        [
-            "AAA",
-            "ABA", // arg 2: the shape (array of strings)
-            "AAA"
-        ],
-        {
-            A: "minecraft:cobblestone",
-            B: "bhc:red_heart", //arg 3: the mapping object
-        }
-    )
-
 });

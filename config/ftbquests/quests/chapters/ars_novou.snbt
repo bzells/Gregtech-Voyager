@@ -78,8 +78,8 @@
 			]
 			size: 1.5d
 			tasks: [{
-				id: "2FC7D16C2E4665C5"
-				item: "gtceu:source_gem"
+				id: "06B4DF2FE0E483E2"
+				item: "ars_nouveau:source_gem"
 				type: "item"
 			}]
 			x: 4.5d

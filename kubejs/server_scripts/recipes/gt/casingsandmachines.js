@@ -9,7 +9,7 @@ ServerEvents.recipes((event) => {
         if (additionalInputs) {
             event.recipes.gtceu
                 .assembler("kubejs:" + mat + "_casing")
-                .itemInputs("6x gtceu:" + mat + "_plate", "1x gtceu:" + mat + "_frame", additionalInputs)
+                .itemInputs(`#forge:plates/${mat}`, "1x gtceu:" + mat + "_frame", additionalInputs)
                 .circuit(6)
                 .itemOutputs("2x kubejs:" + output + "_casing")
                 .duration(30)
@@ -17,7 +17,7 @@ ServerEvents.recipes((event) => {
         } else {
             event.recipes.gtceu
                 .assembler("kubejs:" + mat + "_casing")
-                .itemInputs("6x gtceu:" + mat + "_plate", "1x gtceu:" + mat + "_frame")
+                .itemInputs(`#forge:plates/${mat}`, "1x gtceu:" + mat + "_frame")
                 .circuit(6)
                 .itemOutputs("2x kubejs:" + output + "_casing")
                 .duration(30)
@@ -29,7 +29,7 @@ ServerEvents.recipes((event) => {
         if (additionalInputs) {
             event.recipes.gtceu
                 .assembler("voyagercore:" + output + "_casing")
-                .itemInputs("6x gtceu:" + mat + "_plate", "1x gtceu:" + mat2 + "_frame")
+                .itemInputs(`#forge:plates/${mat}`, "1x gtceu:" + mat2 + "_frame")
                 .itemInputs(additionalInputs)
                 .circuit(6)
                 .itemOutputs("2x voyagercore:" + output + "_casing")
@@ -38,7 +38,7 @@ ServerEvents.recipes((event) => {
         } else {
             event.recipes.gtceu
                 .assembler("voyagercore:" + output + "_casing")
-                .itemInputs("6x gtceu:" + mat + "_plate", "1x gtceu:" + mat2 + "_frame")
+                .itemInputs(`#forge:plates/${mat}`, "1x gtceu:" + mat2 + "_frame")
                 .circuit(6)
                 .itemOutputs("2x voyagercore:" + output + "_casing")
                 .duration(30)

@@ -126,7 +126,7 @@ ServerEvents.recipes((event) => {
         if (extra_inputs) {
             event.recipes.gtceu
                 .assembler(`kubejs:${tier}_helper_module`)
-                .itemInputs(`4x gtceu:${platemat}_plate`, `4x gtceu:small_${gearmat}_gear`, `2x #gtceu:circuits/${tier}`, `2x gtceu:${tier}_emitter`)
+                .itemInputs(`4x #forge:plates/${platemat}`, `4x gtceu:small_${gearmat}_gear`, `2x #gtceu:circuits/${tier}`, `2x gtceu:${tier}_emitter`)
                 .itemInputs(extra_inputs)
                 .inputFluids(fluids)
                 .itemOutputs(`voyagercore:${tier}_helper_module`)
@@ -135,7 +135,7 @@ ServerEvents.recipes((event) => {
         } else {
             event.recipes.gtceu
                 .assembler(`kubejs:${tier}_helper_module`)
-                .itemInputs(`4x gtceu:${platemat}_plate`, `4x gtceu:small_${gearmat}_gear`, `2x #gtceu:circuits/${tier}`, `2x gtceu:${tier}_emitter`)
+                .itemInputs(`4x #forge:plates/${platemat}`, `4x gtceu:small_${gearmat}_gear`, `2x #gtceu:circuits/${tier}`, `2x gtceu:${tier}_emitter`)
                 .inputFluids(fluids)
                 .itemOutputs(`voyagercore:${tier}_helper_module`)
                 .duration(20 * 30)
@@ -166,7 +166,7 @@ ServerEvents.recipes((event) => {
                 .assembler(`kubejs:${tier}_speed_helper_module`)
                 .itemInputs(
                     `voyagercore:${tier}_helper_module`,
-                    `4x gtceu:${platemat}_plate`,
+                    `4x #forge:plates/${platemat}`,
                     `32x gtceu:fine_${wiremat}_wire`,
                     `2x #gtceu:circuits/${ctier}`,
                     `1x gtceu:${tier}_electric_piston`,
@@ -181,7 +181,7 @@ ServerEvents.recipes((event) => {
                 .assembler(`kubejs:${tier}_speed_helper_module`)
                 .itemInputs(
                     `voyagercore:${tier}_helper_module`,
-                    `4x gtceu:${platemat}_plate`,
+                    `4x #forge:plates/${platemat}`,
                     `32x gtceu:fine_${wiremat}_wire`,
                     `2x #gtceu:circuits/${ctier}`,
                     `1x gtceu:${tier}_electric_piston`,
@@ -236,7 +236,7 @@ ServerEvents.recipes((event) => {
                 .assembler(`kubejs:${tier}_basic_helper_module`)
                 .itemInputs(
                     `voyagercore:${tier}_helper_module`,
-                    `1x gtceu:${platemat}_plate`,
+                    `4x #forge:plates/${platemat}`,
                     `16x gtceu:fine_${wiremat}_wire`,
                     `2x #gtceu:circuits/${ctier}`,
                     `1x gtceu:${tier}_electric_pump`,
@@ -251,7 +251,7 @@ ServerEvents.recipes((event) => {
                 .assembler(`kubejs:${tier}_basic_helper_module`)
                 .itemInputs(
                     `voyagercore:${tier}_helper_module`,
-                    `4x gtceu:${platemat}_plate`,
+                    `4x #forge:plates/${platemat}`,
                     `32x gtceu:fine_${wiremat}_wire`,
                     `2x #gtceu:circuits/${ctier}`,
                     `1x gtceu:${tier}_electric_pump`,
